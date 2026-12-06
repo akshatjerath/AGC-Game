@@ -4,14 +4,14 @@
   "summary": "Guards AQE learning data (.agentic-qe/*.db, -wal, -shm, *.rvf) from rm, overwrite, truncate and DROP/DELETE",
   "guard": true,
   "mode": "enforce",
-  "calls": 92,
+  "calls": 103,
   "blocked": 1,
   "flagged": 0,
   "lastDenied": "destructive",
   "startedMs": 1796580490845,
-  "updatedMs": 1796585588984,
+  "updatedMs": 1796586854529,
   "totals": {
-    "calls": 283,
+    "calls": 294,
     "blocked": 2,
     "flagged": 0,
     "since": 1796566644430

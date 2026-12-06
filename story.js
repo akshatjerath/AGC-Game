@@ -44,7 +44,7 @@ const STORY = {
   b05: { video: "b05_unit4b_vikram", line: "In Unit 4B, your elderly neighbour Vikram sits at the table. “I'm not hungry.” He remembers real fruit. Meera's guava lies between you, seed and all. You keep the seed either way.", secs: 10, timeout: "eat", next: "b06_sprout",
          choices: [["Share it. Tell him where it came from.", "share"], ["Eat it all", "eat"]] },
 
-  b06_warm: { get video() { return e3seen === "slag" ? "b12_slag_transport" : "b06_sprout"; }, line: () => e3seen === "slag" ? "The third truck carried your buried tin out of the district. The soil under the slag is already warm. Someone was here before you." : "The floorboard is already warm. Someone was here before you." },
+  b06_warm: { get video() { return e3seen === "slag" ? "b12_slag_transport" : "b06_sprout"; }, line: () => e3seen === "slag" ? "Weeks ago the third truck carried your buried tin out of the district. Now the soil under the slag is already warm. Someone was here before you." : "The floorboard is already warm. Someone was here before you." },
   b06: { video: "b06_sprout", line: "Six weeks later. A seed from Meera's guava has taken root.", secs: 10, timeout: "hide", next: "b07_seed_evidence",
          choices: [["Hide and water it", "hide"]] },
 
@@ -57,7 +57,7 @@ const STORY = {
   b09: { video: "b09_sweep", line: "“Unsanctioned biological activity. Open all floorboards.” NEXUS BIOSEC is sweeping the block: growing seed outside NEXUS's licence is a crime.", secs: 7, timeout: "stay", next: "b10_nexus_archive",
          choices: [["Slip out during the sweep", "slip"], ["Stay and hold the floorboard", "stay"]] },
 
-  b10: { video: "b10_nexus_archive", line: "You escape the BIOSEC sweep and find Meera in a restricted archive. The records reveal how NEXUS prevents its licensed seeds from reproducing.", secs: 10, timeout: "leave", next: "p6_middle_class",
+  b10: { video: "b10_nexus_archive", line: "You escape the BIOSEC sweep and find Meera in a restricted archive, her case open on its own seed records. They reveal how NEXUS prevents its licensed seeds from reproducing.", secs: 10, timeout: "leave", next: "p6_middle_class",
          choices: [["Copy the data", "copy", "awake3", "you burned the torn label"], ["Leave it", "leave"]] },
 
   b11: { video: "b11_badge", line: "A Terrace District badge, for a price: fresh food and clean water. Meera will hear who bought it.", secs: 10, timeout: "refuse", next: "b12_slag_transport",
@@ -66,7 +66,7 @@ const STORY = {
   b12: { video: "b12_slag_transport", line: () => "Meera has arranged a way out for the sprout. “Third truck. The driver doesn't check the cinders.” Bury the tin under the slag and it leaves the district." + (S.grace ? " She trusts you with it." : ""), secs: 10, timeout: "keep", next: "b13_ledger",
          choices: [["Bury the tin under the slag", "bury", "trusted", "Meera no longer trusts you"], ["Keep the tin", "keep"]] },
 
-  b13: { video: "b13_ledger", line: "The public ledger is read in the square, so everyone hears who is on it.", next: "b14_broadcast" },
+  b13: { video: "b13_ledger", line: "The public ledger is read in the square. Those named have broken the Charter, and lose the wage and the right to buy food and water.", next: "b14_broadcast" },
 
   b14: { video: "b14_broadcast", line: () => S.data ? "The district loudspeakers. One switch. The archive records you copied could reach every street." : "The district loudspeakers. One switch.", secs: 10, timeout: "silent", next: "b15_stairwell",
          choices: [["Broadcast the seed records", "cast", "hasData", "you never copied the archive"], ["Stay silent", "silent"]] },

@@ -1,5 +1,10 @@
 # Changelog
 
+## Live QA follow-up
+- Fixed: the black fade overlay stayed on after E0 (refuse, double timeout). ending() now clears it. On desktop the overlay (z-index 7) sat above the end card (z-index 5), so the card was hidden.
+- Fixed: the keyboard hint now lists the real enabled keys (B10 without evidence, B12 without trust and B14 without copied records say "2", not "1").
+- Captions: b10 says the case is open on the archive's own seed records (separate from the b07 label); the E6 slag replay reads as a recollection; b13 says what being named costs. Timers, endings, media and mechanics unchanged.
+
 ## Release candidate
 b05 choice now reads "Share it. Tell him where it came from." (effects unchanged). b10 caption names the BIOSEC sweep, the restricted archive and the seed-reproduction records. The E6 slag replay caption links the third truck to the earlier buried tin. b07 ownership left unestablished on purpose. No mechanics, media or timings changed.
 

@@ -120,7 +120,8 @@ function choose(items, secs, timeoutVal) {
       setTimeout(() => { bar.style.transform = "scaleX(0)"; box.classList.remove("on"); }, 220);
       setTimeout(() => { box.inert = true; opts.innerHTML = ""; hint(HINT_PLAY); res(v); }, 520);
     }
-    hint(`<span><b class="num">${live.filter(x => x !== undefined).length > 1 ? "1–" + items.length : "1"}</b> Select choice</span><span><b class="num">P</b> Pause</span>`);
+    const ks = items.map((_, i) => i + 1).filter(n => live[n - 1] !== undefined), kk = ks.length > 1 && ks[ks.length - 1] - ks[0] === ks.length - 1 ? ks[0] + "–" + ks[ks.length - 1] : ks.join(" / ");
+    hint(`<span><b class="num">${kk}</b> Select choice</span><span><b class="num">P</b> Pause</span>`);
     box.classList.add("on"); raf = requestAnimationFrame(tick);
   });
 }
@@ -253,7 +254,7 @@ async function ending(i, alt = 0) {
   const [vid, title, ...subs] = ENDS[i], sub = subs[alt] || subs[0];
   if (i === 3 && alt !== 1) { e3seen = alt === 2 ? "slag" : "floor"; store.set("e3", e3seen); }   // a burned tin leaves nothing for a replay to find
   found.add(i); store.set("found", [...found]);
-  caption(""); await playOnce(ENDVID[i + "." + alt] || vid);
+  caption(""); $("fade").classList.remove("on"); await playOnce(ENDVID[i + "." + alt] || vid);
   playing = false;
   $("eNo").textContent = "Ending " + i; $("eTitle").textContent = title; $("eSub").textContent = sub;
   $("eJump").hidden = !sprout; $("eCount").textContent = `Endings found ${found.size} / 8`;

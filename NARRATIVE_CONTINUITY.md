@@ -106,13 +106,13 @@ Menu tag line: "In 2043 NEXUS BIOCORP owns every seed and counts every quota. On
   - Choices: "“Protect yourself. I won't name you.”" / "“Stay away from me.”"
 - **b09** (b09_sweep): “Unsanctioned biological activity. Open all floorboards.” NEXUS BIOSEC is sweeping the block: growing seed outside NEXUS's licence is a crime.
   - Choices: "Slip out during the sweep" / "Stay and hold the floorboard"
-- **b10** (b10_nexus_archive): You escape the BIOSEC sweep and find Meera in a restricted archive. The records reveal how NEXUS prevents its licensed seeds from reproducing.
+- **b10** (b10_nexus_archive): You escape the BIOSEC sweep and find Meera in a restricted archive, her case open on its own seed records. They reveal how NEXUS prevents its licensed seeds from reproducing.
   - Choices: "Copy the data" / "Leave it"
 - **b11** (b11_badge): A Terrace District badge, for a price: fresh food and clean water. Meera will hear who bought it.
   - Choices: "Refuse the badge" / "Buy it"
 - **b12** (b12_slag_transport): Meera has arranged a way out for the sprout. “Third truck. The driver doesn't check the cinders.” Bury the tin under the slag and it leaves the district.
   - Choices: "Bury the tin under the slag" / "Keep the tin"
-- **b13** (b13_ledger): The public ledger is read in the square, so everyone hears who is on it.
+- **b13** (b13_ledger): The public ledger is read in the square. Those named have broken the Charter, and lose the wage and the right to buy food and water.
 - **b14** (b14_broadcast): The district loudspeakers. One switch.
   - Choices: "Broadcast the seed records" / "Stay silent"
 - **b15** (b15_stairwell): Boots on the stairs. Vikram's hand rests on the tin. The sprout is still inside. Waiting is a decision too.
@@ -130,8 +130,8 @@ Menu tag line: "In 2043 NEXUS BIOCORP owns every seed and counts every quota. On
 
 ## Release candidate changes
 - b05 choice reads "Share it. Tell him where it came from." State effects (honest, vikram) and the seed-retention logic are unchanged.
-- b10 caption: "You escape the BIOSEC sweep and find Meera in a restricted archive. The records reveal how NEXUS prevents its licensed seeds from reproducing." It matches the footage (Meera at an open rectangular case among seed-bank jars).
-- E6 slag replay (b06_warm): the lead-in clip is b12_slag_transport and the caption now links it to the earlier smuggling: "The third truck carried your buried tin out of the district. The soil under the slag is already warm. Someone was here before you." The floorboard replay keeps its own caption.
+- b10 caption: "You escape the BIOSEC sweep and find Meera in a restricted archive, her case open on its own seed records. They reveal how NEXUS prevents its licensed seeds from reproducing." It matches the footage (Meera at an open rectangular case among seed-bank jars).
+- E6 slag replay (b06_warm): the lead-in clip is b12_slag_transport and the caption now links it to the earlier smuggling: "Weeks ago the third truck carried your buried tin out of the district. Now the soil under the slag is already warm. Someone was here before you." The floorboard replay keeps its own caption.
 - b07 ownership is intentionally not established. The caption says what the evidence is (a NEXUS AGRI seed case, controlled supply, not for reproduction) and that the sprout stays in its own round tin. Traceability is carried by b08 (tracking tags, BIOSEC can trace the case to Meera).
 
 ## Remaining contradictions

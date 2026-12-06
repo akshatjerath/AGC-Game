@@ -156,3 +156,10 @@ Run against the exact release candidate files (story.js with the new b05, b10 an
 
 **Limitations.** Audio was measured, never listened to. Chromium only: no Firefox, Safari or physical device. The GitHub workflow has not run. 844x390 still overflows the page by 7 px.
 
+## Live QA follow-up
+**Confirmed runtime failure (desktop):** leaving the fade overlay on and showing the end card gives a black screen (fade z-index 7 above #end z-index 5). On mobile widths #end is z-index 8, so the card showed but the ending video stayed black behind the overlay. Cause: act0 leave() calls fade(true) before ending(0) and nothing cleared it. **Fix:** ending() removes the overlay before the clip. After the fix, in the real game at 1280x720 and in the narrow pane, the e0 clip played, fade opacity was 0, and the "The Unsigned Soil" card was visible.
+**Keyboard hint:** now built from enabled options. Checked in the live page: B10 without evidence, B12 without trust and B14 without data show "2"; with all enabled they show "1-2" or "1-3".
+**Captions only:** b10 (case open on its own seed records, so the label seen at b07 is a different document), E6 slag replay (recollection), b13 (named means broken the Charter, loses wage and the right to buy food and water). No media, timer, ending or mechanic change.
+**Regression:** 20 routes plus gallery, 0 script errors, 0 media errors, same endings as before. Real speed E1: 221 s, E1 reached, 0 errors. E1 card checked in the live page.
+**Source-level risk, not confirmed:** the b10 clip shows a label inside Meera's case whatever the player did at b07; the caption now separates it from the b07 label but the footage was not changed.
+
