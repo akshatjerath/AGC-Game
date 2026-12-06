@@ -1,0 +1,41 @@
+{
+  "entries": {
+    "cmd-1796568321148": {
+      "key": "cmd-1796568321148",
+      "value": "{\"command\":\"cat > \\\"C:/Users/skull/AppData/Local/Temp/claude/s/208260419266/scratchpad/integrate2.py\\\" <<'EOF'\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T14:45:21.148Z",
+      "lastAccessed": "2026-12-06T14:45:21.148Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T14:45:21.148Z"
+    },
+    "cmd-1796568476754": {
+      "key": "cmd-1796568476754",
+      "value": "{\"command\":\"S=\\\"C:/Users/skull/AppData/Local/Temp/claude/s/208260419266/scratchpad\\\"\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T14:47:56.754Z",
+      "lastAccessed": "2026-12-06T14:47:56.754Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T14:47:56.754Z"
+    },
+    "cmd-1796570250565": {
+      "key": "cmd-1796570250565",
+      "value": "{\"command\":\"A=\\\"/e/Github/AGC-Game_archive/2026-12-06_final-revision\\\" && mkdir -p \\\"$A/removed_from_production/videos\\\" \\\"$A/removed_from_production/images\\\" && cp -n images/p1_field.jpg images/p12_counterfeit_nutrition.jpg \\\"$A/removed_from_production/images/\\\" && cp -n videos/p12_counterfeit_nutrition.mp4 \\\"$A/removed_from_production/videos/\\\" && cp -n images/p3_charter.jpg \\\"$A/superseded_originals/images/p3_charter.jpg\\\" && cmp images/p12_counterfeit_nutrition.jpg \\\"$A/removed_from_production/images/p12_counterfeit_nutrition.jpg\\\" && cmp images/p1_field.jpg \\\"$A/removed_from_production/images/p1_field.jpg\\\" && cmp videos/p12_counterfeit_nutrition.mp4 \\\"$A/removed_from_production/videos/p12_counterfeit_nutrition.mp4\\\" && rm images/p1_field.jpg images/p12_counterfeit_nutrition.jpg videos/p12_counterfeit_nutrition.mp4 && python - <<'EOF'\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T15:17:30.565Z",
+      "lastAccessed": "2026-12-06T15:17:30.565Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T15:17:30.565Z"
+    },
+    "cmd-1796570256920": {
+      "key": "cmd-1796570256920",
+      "value": "{\"command\":\"cat > \\\"C:/Users/skull/AppData/Local/Temp/claude/s/208260419266/scratchpad/refs.js\\\" <<'EOF'\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T15:17:36.920Z",
+      "lastAccessed": "2026-12-06T15:17:36.920Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T15:17:36.920Z"
+    }
+  },
+  "version": "3.0.0"
+}

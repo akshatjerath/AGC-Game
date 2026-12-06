@@ -1,9 +1,11 @@
-/* THE IDLE REGISTER: story data
+/* THE LAST HARVEST (2043): story data
    Edit captions, choices, timers and ending text here. No code changes needed.
 
    Each beat:
      video    file name in videos/ (and the poster in images/)
-     line     caption shown while the picture is revealed ({name} = player's name)
+     line     caption shown while the picture is revealed ({name} = player's name);
+              may be a function returning the caption (reads the live state S)
+     c_* entries are context interludes (clip + caption, no choice); BOARD entries use vid (clip) or img (still)
      secs     choice timer in seconds
      timeout  value chosen if the timer runs out
      next     video to preload while the player decides
@@ -16,41 +18,49 @@ const STORY = {
          choices: [["Sign the Charter", "sign"], ["Refuse", "refuse"]] },
   b00_again: { line: "The representative holds the pen out again." },
 
-  b01: { video: "b01_ration_drop", line: "Certified Yield, Citizen {name}. Standard weight.", secs: 10, timeout: "sign", next: "b02_line4",
+  b01: { video: "b01_ration_drop", line: "Monthly NUTRICELL purchase, Citizen {name}. Your wages decide the weight.", secs: 10, timeout: "sign", next: "p7_monthly_rationing",
          choices: [["Sign: “Thank you for the harvest”", "sign"]] },
 
-  b02: { video: "b02_line4", line: "Old Miller collapses. “Keep the line moving.”", secs: 7, timeout: "feed", next: "b03_short_rations",
+  b02: { video: "b02_line4", line: "Old Miller collapses, weak from short rations and long shifts. “Keep the line moving.”", secs: 7, timeout: "feed", next: "p8_end_of_month",
          choices: [["Keep feeding the belt", "feed"], ["Stop the belt, call the med-drum", "stop"]] },
 
-  b03: { video: "b03_short_rations", line: "A coworker's tin comes up empty.", secs: 10, timeout: "keep", next: "b04_meera_package",
+  b03: { video: "b03_short_rations", line: "A coworker's tin comes up empty. Payday is days away.", secs: 10, timeout: "keep", next: "b03a_underground_market",
          choices: [["Split your ration", "share"], ["Keep it", "keep"]] },
 
-  b04: { video: "b04_meera_package", line: "Your coworker Meera: “Take this. Don't look at me.”", secs: 8, timeout: "dump", next: "b05_unit4b_vikram",
+  /* Context interludes: no choice, no timer. Short clip + caption, then on to the next beat. */
+  c_month: { video: "p7_monthly_rationing", line: "Each household decides how to stretch its blocks across the month.", next: "b01a_water_allocation" },
+  c_water: { video: "b01a_water_allocation", line: "Water is sold separately, and the Group meters it.", next: "b02_line4" },
+  c_end:   { video: "p8_end_of_month", line: "Day 26. One block left, and wages are four days away.", next: "b03_short_rations" },
+  c_market:{ video: "b03a_underground_market", line: "Real fruit still trades in the alleys, out of the Group's sight.", next: "b04_meera_package" },
+  c_mid:   { video: "p6_middle_class", line: "A middle-income table: more blocks and more flavours, because they can pay for them.", next: "p11_licensed_fresh_food_store" },
+  c_fresh: { video: "p11_licensed_fresh_food_store", line: "Licensed fresh produce and cleaner water are sold only to the privileged.", next: "b11_badge" },
+
+  b04: { video: "b04_meera_package", line: "Meera slips you a parcel: “Take this. Don't look at me.”", secs: 8, timeout: "dump", next: "b05_unit4b_vikram",
          choices: [["Hide it in your coat", "hide"], ["Report Meera to Vane", "report"], ["Drop it in the chute", "dump"]] },
 
   tally: { video: "x_tallyman", line: "Supervisor Vane approves your promotion." },
-  obey:  { video: "x_obedience", line: "Every quota met. Every sack sealed." },
+  obey:  { video: "x_obedience", line: "Every quota met, every shift logged." },
 
-  b05: { video: "b05_unit4b_vikram", line: "“I'm not hungry.”", secs: 10, timeout: "eat", next: "b06_sprout",
+  b05: { video: "b05_unit4b_vikram", line: "Vikram: “I'm not hungry.” Meera's guava is in your coat. Share it or eat it, the seed stays yours either way.", secs: 10, timeout: "eat", next: "b06_sprout",
          choices: [["Share a sliver, tell him where it came from", "share"], ["Eat it all", "eat"]] },
 
-  b06_warm: { video: "b06_sprout", line: "The floorboard is already warm. Someone was here before you." },
-  b06: { video: "b06_sprout", line: "Six weeks later. Green, in a ration tin.", secs: 10, timeout: "hide", next: "b07_torn_label",
+  b06_warm: { video: "b06_sprout", line: () => e3seen === "slag" ? "The soil under the slag is already warm. Someone was here before you." : "The floorboard is already warm. Someone was here before you." },
+  b06: { video: "b06_sprout", line: "Six weeks later. A seed from Meera's guava has taken root.", secs: 10, timeout: "hide", next: "b07_torn_label",
          choices: [["Hide and water it", "hide"]] },
 
   b07: { video: "b07_torn_label", line: "“They built it to die.”", secs: 10, timeout: "burn", next: "b08_meera_panics",
          choices: [["Hide it under the floor", "hide"], ["Burn it", "burn"]] },
 
-  b08: { video: "b08_meera_panics", line: "Scent tags on the sack. Meera thinks she'll be traced.", secs: 10, timeout: "away", next: "b09_sweep",
+  b08: { video: "b08_meera_panics", line: "Scent tags on the case. Meera thinks she'll be traced.", secs: 10, timeout: "away", next: "b09_sweep",
          choices: [["“Protect yourself. I won't name you.”", "grace"], ["“Stay away from me.”", "away"]] },
 
   b09: { video: "b09_sweep", line: "“Unsanctioned biological activity. Open all floorboards.”", secs: 7, timeout: "stay", next: "b10_archive",
          choices: [["Slip out during the sweep", "slip"], ["Stay and hold the floorboard", "stay"]] },
 
-  b10: { video: "b10_archive", line: "A sealed lab. The sterility data is still on a drive.", secs: 10, timeout: "leave", next: "b11_badge",
+  b10: { video: "b10_archive", line: "A sealed lab. The sterility data is still on a drive.", secs: 10, timeout: "leave", next: "p6_middle_class",
          choices: [["Copy the data", "copy", "awake3", "you burned the torn label"], ["Leave it", "leave"]] },
 
-  b11: { video: "b11_badge", line: "A Terrace District badge, for a price.", secs: 10, timeout: "refuse", next: "b12_truck3",
+  b11: { video: "b11_badge", line: "A Terrace District badge, for a price: fresh food and clean water.", secs: 10, timeout: "refuse", next: "b12_truck3",
          choices: [["Refuse the badge", "refuse"], ["Buy it", "buy"]] },
 
   b12: { video: "b12_truck3", line: "“Third truck. The driver doesn't check the cinders.”", secs: 10, timeout: "keep", next: "b13_ledger",
@@ -61,26 +71,34 @@ const STORY = {
   b14: { video: "b14_broadcast", line: "The district loudspeakers. One switch.", secs: 10, timeout: "silent", next: "b15_stairwell",
          choices: [["Broadcast the sterility data", "cast", "hasData", "you never copied the archive"], ["Stay silent", "silent"]] },
 
-  b15: { video: "b15_stairwell", line: "Boots on the stairs. Vikram's hand covers yours. Not choosing is also a choice.", secs: 60, timeout: "wait",
+  b15: { video: "b15_stairwell", secs: 60, timeout: "wait",
+         line: () => S.vikram < 50 ? "Boots on the stairs. Vikram's hand, thin as paper, covers yours. Waiting is a decision too."   // you ate the guava alone (b05)
+                                   : "Boots on the stairs. Vikram's hand covers yours. Waiting is a decision too.",
          choices: [["Open the door", "surrender"], ["Burn the flat", "burn"]] }
 };
 
 /* Storyboard shown after the name stamp, before the first choice (images/ + .jpg) */
 const BOARD = [
-  { img: "p1_field",     line: "1996. The fields give less every season." },
-  { img: "p2_bill",      line: "The harvest comes in thin. The bills don't care." },
-  { img: "p3_charter",   line: "The Group's Charter: sign over every seed and every harvest. In return, you eat." },
+  { vid: "p10_biodiversity_collapse", line: "2043. The soil is failing. Each season fewer crops survive." },
+  { vid: "p5_protected_agriculture",  line: "What still grows is fenced inside the Group's greenhouses." },
+  { vid: "p9_nutra_factory",          line: "The Group presses what it grows into NUTRICELL, a dense ration block in kraft paper, sold by the month." },
+  { img: "p2_bill",      line: "Wages buy only so many blocks, and the water bill comes due either way." },
+  { img: "p3_charter",   line: "The Group's Charter: sign over every seed and every harvest. In return you get a wage, and the right to buy food and water." },
   { img: "p4_neighbour", line: "“Sign it. The ones who refuse end up outside that wall.”" }
 ];
 
 const ENDS = [
-  ["e0_unsigned_soil", "The Unsigned Soil", "Vikram never signed. His family lives outside the walls, digging bitter roots, owned by no one."],
-  ["e1_wild_bloom", "The Wild Bloom", "The seed reached open ground and the truth reached every loudspeaker. The hillside is green."],
+  ["e0_unsigned_soil", "The Unsigned Soil", "You never signed. Your family lives outside the walls, digging bitter roots, owned by no one."],
+  ["e1_wild_bloom", "The Wild Bloom", "The seed reached open ground and the truth reached every loudspeaker. Neighbours have started planting their own food."],
   ["e2_one_root", "One Root in the Dust", "No one heard the truth, but one sapling took hold beyond the quarry."],
-  ["e3_ledger_continues", "The Ledger Continues", "Your name was read in the square. Beneath the floorboard, a seed waits for the next pair of hands."],
-  ["e4_gilded_cage", "The Gilded Cage", "You traded Meera for a Terrace window. The plants up here are licensed, and they never fruit."],
-  ["e5_certified_yield", "Certified Yield", "Every quota met. Every sack sealed. The system did not need to win; it only needed you to comply."],
-  ["e6_second_harvest", "The Second Harvest", "Someone lifted your floorboard. What you hid has grown into the house."],
+  /* items 3+ are variants picked by ending(i, alt): alt 1, alt 2 ... */
+  ["e3_ledger_continues", "The Ledger Continues", "Your name was read in the square. Beneath the floorboard, a seed waits for the next pair of hands.",
+     "The flat burned, and the sprout burned with it. Your name was read in the square.",                            // alt 1: burned the flat, tin still inside
+     "The flat burned. Your name was read in the square. The tin you buried under the slag was never found."],      // alt 2: burned the flat, tin buried at b12
+  ["e4_gilded_cage", "The Gilded Cage", "You traded Meera for a Terrace promotion. Fresh produce and clean water are yours now, licensed and counted. The plants up here never fruit."],
+  ["e5_certified_yield", "Certified Yield", "You keep your job, buy your monthly blocks and eat what the Group allows. The system did not need to win; it only needed you to depend on it."],
+  ["e6_second_harvest", "The Second Harvest", "Someone lifted your floorboard. What you hid has grown into the house.",
+     "Someone dug under the slag. What you buried has grown into the quarry wall."],                                // alt 1: the seed survived because it was buried at b12
   ["e7_unarmed_procession", "The Unarmed Procession", "Three people and a sprout walked out of the gate. No law had a word for it."]
 ];
 

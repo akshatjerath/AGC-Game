@@ -1,4 +1,4 @@
-/* THE IDLE REGISTER: game engine. Story text lives in story.js. */
+/* THE LAST HARVEST: game engine. Story text lives in story.js. (Save keys keep the old "idle_" prefix so earlier saves still load.) */
 
 const V = n => `videos/${n}.mp4`, P = n => `images/${n}.jpg`;
 const $ = id => document.getElementById(id);
@@ -10,7 +10,7 @@ const store = {
   set(k, v) { try { localStorage.setItem("idle_" + k, JSON.stringify(v)); } catch (e) {} }
 };
 
-let sprout = store.get("sprout", false), found = new Set(store.get("found", [])), e3seen = store.get("e3", false), slow = store.get("slow", false), lastName = store.get("name", "");
+let sprout = store.get("sprout", false), found = new Set(store.get("found", [])), e3seen = (v => v === true ? "floor" : v)(store.get("e3", false)), slow = store.get("slow", false), lastName = store.get("name", "");
 let S, pname = "Citizen 404";
 const fresh = () => ({ compliance: 0, solidarity: 0, trust: 0, awake: 0, ready: 0, vikram: 50, honest: false, grace: false, noTools: false, smuggled: false, broadcast: false, data: false });
 
@@ -27,10 +27,16 @@ const pre = $("vPre");
 function preload(name) { if (!name) return; pre.src = V(name); pre.load(); }
 function release(v) { v.pause(); v.removeAttribute("src"); v.load(); }
 
+/* Per-clip playback volume (attenuation only; measured loudness, see QA_REPORT). Loud factory/office clips are pulled down,
+   quiet domestic ones are left alone so the contrast between them survives. */
+const VOL = { x_tallyman: .5, x_obedience: .55, b09_sweep: .65, b01_ration_drop: .85 };
+const clipVol = n => (typeof muted !== "undefined" && muted) ? 0 : (VOL[n] ?? 1);
+function fadeOutVol(v) { const t = setInterval(() => { v.volume = Math.max(0, v.volume - .12); if (v.volume <= 0) clearInterval(t); }, 90); }
+
 function scene(name, { loop = false, muted = false } = {}) {
   return new Promise(resolve => {
     const el = nxt;                      // lock the buffer: nxt is swapped later, closures must not read it
-    el.poster = name === "prologue" ? "" : P(name); el.src = V(name); el.loop = loop; el.muted = muted;
+    el.poster = name === "prologue" ? "" : P(name); el.src = V(name); el.loop = loop; el.muted = muted; el.dataset.clip = name; el.volume = clipVol(name);
     if (!loop) el.removeAttribute("loop");
     el.onended = loop ? null : () => el.pause();   // hold on the last frame
     let started = false;
@@ -38,7 +44,7 @@ function scene(name, { loop = false, muted = false } = {}) {
       if (started) return; started = true; el.oncanplay = null;
       try { await el.play(); } catch (e) { el.muted = true; try { await el.play(); } catch (_) {} }
       el.classList.add("on"); cur.classList.remove("on");
-      const old = cur; cur = el; nxt = old;
+      const old = cur; cur = el; nxt = old; fadeOutVol(old);   // no two soundtracks at full level during the crossfade
       setTimeout(() => { if (old !== cur) release(old); }, 950);
       resolve();
     };
@@ -126,16 +132,23 @@ function hud(id) {
 async function beat(id) {
   const b = STORY[id];
   hud(id); await scene(b.video); preload(b.next);
-  caption((b.line || "").replace("{name}", pname)); hud(id);
+  caption(((typeof b.line === "function" ? b.line() : b.line) || "").replace("{name}", pname)); hud(id);
   await Promise.all([reveal(), clipDone()]); await sleep(600);
   const r = b.choices ? await choose(b.choices, b.secs, b.timeout) : null; caption(""); return r;
+}
+
+/* Context interlude from story.js (c_*): short clip and caption, no choice, no timer. Capped so it never drags. */
+async function ctx(id) {
+  const c = STORY[id];
+  await scene(c.video); preload(c.next); caption(c.line);
+  await Promise.all([Promise.race([clipDone(), sleep(5500)]), sleep(2800)]); await sleep(700); caption("");
 }
 
 /* ---------- flow ---------- */
 async function run(fromSprout = false) {
   S = fresh(); show(null); music(false); playing = true; $("meta").textContent = "";
   if (!fromSprout) {
-    await fade(true); await scene("intake", { loop: true }); preload("b00_charter"); BOARD.forEach(f => { new Image().src = P(f.img); }); await fade(false);
+    await fade(true); await scene("intake", { loop: true }); preload(BOARD[0].vid || "b00_charter"); BOARD.forEach(f => { new Image().src = P(f.img || f.vid); }); await fade(false);
     show("intake"); $("name").value = lastName; $("name").focus();
     await new Promise(r => { $("intakeForm").onsubmit = e => { e.preventDefault(); $("imprint").querySelector("b").textContent = ($("name").value.trim() || "Citizen 404").slice(0, 24); $("bStamp").classList.add("pressed"); $("imprint").classList.add("on"); setTimeout(() => { $("frame").classList.add("thud"); setTimeout(() => $("frame").classList.remove("thud"), 200); }, 380); setTimeout(r, 1500); }; });
     $("bStamp").classList.remove("pressed"); $("imprint").classList.remove("on");
@@ -161,14 +174,17 @@ async function storyboard() {
   for (let i = 0; i < BOARD.length && !skip; i++) {
     const f = BOARD[i];
     img.classList.remove("on"); caption(""); await sleep(280);
-    img.src = P(f.img); try { await img.decode(); } catch (e) {}
-    img.classList.add("on"); caption(f.line.replace("{name}", pname));
+    $("board").style.background = f.vid ? "transparent" : "";   // clips play on the stage layer behind the board
+    if (f.vid) { await scene(f.vid); const nf = BOARD[i + 1]; if (nf && nf.vid) preload(nf.vid); }
+    else { img.src = P(f.img); try { await img.decode(); } catch (e) {} img.classList.add("on"); }
+    caption(f.line.replace("{name}", pname));
     $("boardStep").textContent = `${i + 1} / ${BOARD.length}`;
     btn.lastElementChild.textContent = i === BOARD.length - 1 ? "To the Charter" : "Next";
+    if (skip) break;   // Skip pressed while this frame was still loading: don't wait for a second click
     await new Promise(r => { go = r; });
   }
   document.removeEventListener("keydown", key); store.set("board", true);
-  nav.classList.remove("on"); $("ledger").classList.remove("board"); caption(""); await fade(true); show(null); img.classList.remove("on");
+  nav.classList.remove("on"); $("ledger").classList.remove("board"); caption(""); await fade(true); show(null); img.classList.remove("on"); $("board").style.background = "";
 }
 
 async function act0() {
@@ -186,8 +202,11 @@ async function act0() {
 
 async function act1() {
   await beat("b01"); S.compliance++; toast("receipt signed");
+  await ctx("c_month"); await ctx("c_water");
   if (await beat("b02") === "stop") { S.solidarity++; toast("stopped the line"); } else S.compliance++;
+  await ctx("c_end");
   if (await beat("b03") === "share") S.solidarity++; else S.compliance++;
+  await ctx("c_market");
   const r = await beat("b04");
   if (r === "report") { await beat("tally"); return ending(4); }
   if (r === "dump") { await beat("obey"); return ending(5); }
@@ -199,28 +218,30 @@ async function act1() {
 async function act2() {
   sprout = true; store.set("sprout", true);
   store.set("cp", { compliance: S.compliance, solidarity: S.solidarity, trust: S.trust, honest: S.honest, vikram: S.vikram });
-  if (e3seen) { await beat("b06_warm"); e3seen = false; store.set("e3", false); return ending(6); }
+  if (e3seen) { const kind = e3seen; await beat("b06_warm"); e3seen = false; store.set("e3", false); return ending(6, kind === "slag" ? 1 : 0); }
   await beat("b06"); S.ready += 25;
   if (await beat("b07") === "hide") { S.awake += 2; toast("evidence retained"); } else S.compliance++;
   if (await beat("b08") === "grace") { S.grace = true; S.trust += 15; S.solidarity++; } else S.trust -= 30;
   if (await beat("b09") === "stay") return ending(3);
   if (await beat("b10") === "copy") { S.data = true; S.ready += 25; S.awake++; toast("archive copied"); }
+  await ctx("c_mid"); await ctx("c_fresh");
   if (await beat("b11") === "refuse") S.noTools = true; else { S.trust -= 20; toast("badge bought · Meera hears of it"); }
   if (await beat("b12") === "bury") { S.ready += 20; S.smuggled = true; toast("manifest filed"); }
   await beat("b13"); S.ready = Math.min(100, S.ready + S.solidarity * 10);
   if (await beat("b14") === "cast") { S.broadcast = true; toast("transmission logged"); }
 
   let r = await beat("b15");
-  if (r === "wait") { if (S.honest && S.grace && S.noTools) return ending(7); r = "surrender"; }
-  if (r === "burn") return ending(3);
+  // E7 walks out with the sprout, so the tin must still be with you (not buried under the slag at b12)
+  if (r === "wait") { if (S.honest && S.grace && S.noTools && !S.smuggled) return ending(7); r = "surrender"; }
+  if (r === "burn") return ending(3, S.smuggled ? 2 : 1);   // the buried tin survives the fire; a tin kept in the flat does not
   if (S.ready >= RULES.bloomReadiness && S.smuggled && S.broadcast) return ending(1);
   if (S.ready >= RULES.rootReadiness && S.smuggled) return ending(2);
   return ending(5);
 }
 
-async function ending(i) {
-  const [vid, title, sub] = ENDS[i];
-  if (i === 3) { e3seen = true; store.set("e3", true); }
+async function ending(i, alt = 0) {
+  const [vid, title, ...subs] = ENDS[i], sub = subs[alt] || subs[0];
+  if (i === 3 && alt !== 1) { e3seen = alt === 2 ? "slag" : "floor"; store.set("e3", e3seen); }   // a burned tin leaves nothing for a replay to find
   found.add(i); store.set("found", [...found]);
   caption(""); await playOnce(vid); playing = false;
   $("eNo").textContent = "Ending " + i; $("eTitle").textContent = title; $("eSub").textContent = sub;
@@ -254,7 +275,15 @@ $("gBack").onclick = () => show(galleryBack);
 
 /* Sound and fullscreen controls */
 let muted = store.get("muted", false);
-function applyMute() { $("music").volume = muted ? 0 : .55; $("stage").querySelectorAll("video").forEach(v => { if (v.id !== "vPre") v.volume = muted ? 0 : 1; }); $("bMute").textContent = muted ? "Sound off" : "Sound on"; }
+/* menu.mp3 ends loud and restarts from silence: fade its last 1.5 s so the loop point doesn't click. It was also ~20 dB hotter than the clips, so it sits lower. */
+const MUSIC_VOL = .35; let tailFaded = false;
+$("music").addEventListener("timeupdate", () => {
+  const m = $("music"), left = m.duration - m.currentTime;
+  if (muted || !m.duration || m.paused) return;
+  if (left < 1.5) { tailFaded = true; m.volume = MUSIC_VOL * Math.max(0, left / 1.5); }
+  else if (tailFaded) { tailFaded = false; applyMute(); }
+});
+function applyMute() { $("music").volume = muted ? 0 : MUSIC_VOL; $("stage").querySelectorAll("video").forEach(v => { if (v.id !== "vPre") v.volume = clipVol(v.dataset.clip); }); $("bMute").textContent = muted ? "Sound off" : "Sound on"; }
 $("bMute").onclick = () => { muted = !muted; store.set("muted", muted); applyMute(); };
 $("bFull").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
 document.addEventListener("keydown", e => { if (e.key === "f" && document.activeElement.tagName !== "INPUT") $("bFull").click(); });
