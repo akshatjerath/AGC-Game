@@ -7,30 +7,30 @@ Checked against `run`, `storyboard`, `act0`, `act1` and `act2` in game.js.
 Name stamp
 INTRO (Next / Skip intro, player-paced)
   1 clip  p10 biodiversity collapse   2043. The soil is failing.
-  2 clip  p5  protected agriculture   fenced inside the Group's greenhouses
+  2 clip  p5  protected agriculture   fenced inside NEXUS greenhouses
   3 clip  p9  NUTRICELL factory       dense blocks in kraft paper, sold by the month
   4 still p2  household bill          wages buy only so many blocks
   5 still p3  Charter                 sign over every seed and harvest
   6 still p4  neighbour               "Sign it..."
-b00 Charter: sign | refuse ─ refuse, or 2 timeouts ──────────────► E0
+b00 Charter, decided over the p3 still (the clip shows the signing, so it plays only after Sign): sign | refuse ─ refuse, or 2 timeouts ──────────────► E0
 b01 monthly NUTRICELL purchase (sign only)
-  ctx p7  household splits the month's blocks      (no choice, ~4-6 s)
   ctx b01a water is sold separately                (no choice)
-b02 Old Miller collapses (short rations, long shifts): feed | stop
-  ctx p8  day 26, one block left                   (no choice)
+  ctx p7  household splits the month's blocks      (no choice, ~4-6 s)
+  ctx p8  day 26, barely anything left             (no choice)
+b02 Old Miller collapses (short rations, long shifts), Supervisor Vane: feed | stop
 b03 coworker's tin empty: share (sets `shared`) | keep
   ctx b03a underground market, real fruit          (no choice; line changes if you shared at b03)
 b04 Meera's parcel: hide | report | dump
       report ─► tally ─► E4        dump ─► obey ─► E5
       hide: trust +25
-b05 Vikram, the guava: share (honest, vikram +20) | eat (vikram −40)
+b05 Vikram, the guava: share, "Share it. Tell him where it came from." (honest, vikram +20) | eat (vikram −40)
 ── act 2 (also the "jump" entry) ──
- if a replayable seed is saved: b06_warm ─► E6
+ if a replayable seed is saved: b06_warm ─► E6 (floor: b06_sprout clip; slag: b12_slag_transport clip, then e6_quarry_harvest)
 b06 sprout (ready +25)
-b07 torn label: hide (awake +2) | burn            (burn locks "copy" at b10)
+b07 torn label in Meera's rectangular case: keep the label (hide, awake +2) | burn the evidence (locks "copy" at b10)
 b08 Meera: grace (trust +15, solidarity +1) | away (trust −30)
 b09 sweep: slip | stay            stay ─► E3
-b10 archive: copy (needs awake ≥ 2; data, ready +25) | leave
+b10 restricted NEXUS archive, Meera inside: copy (needs awake ≥ 2; data, ready +25) | leave
   ctx p6  middle-income table                      (no choice)
   ctx p11 licensed fresh produce and clean water   (no choice)
 b11 badge: refuse (noTools) | buy (trust −20)
@@ -53,6 +53,12 @@ b15 stairwell: surrender | burn | timeout = wait
 | E5 | Certified Yield | dump at b04; or b15 fall-through (not buried, or ready too low) |
 | E6 | The Second Harvest | start a new run while a replayable seed is saved |
 | E7 | The Unarmed Procession | b15 timeout (wait) + honest + grace + noTools + tin NOT buried |
+
+## Ending footage per variant
+E3 stay at b09 plays the original e3 clip (intact room, floorboard). E3 burn variants 1 and 2 play e3_burned_flat (the burned room). E6 floor variant plays the e6 clip; the E6 slag variant plays e6_quarry_harvest. E7 plays e7_collective_exit. Unlock conditions are unchanged. The mapping is `ENDVID` in story.js.
+
+## b15 caption
+If the tin was buried at b12 the caption says the tin in your hands is empty and the sprout is under the slag, because the b15 clip shows a round tin in every branch.
 
 ## E3 / E6 continuity
 - Stay at b09: seed stays under the floorboard, so a saved `floor` seed enables E6 ("Someone lifted your floorboard…").

@@ -11,7 +11,8 @@ const store = {
 };
 
 let sprout = store.get("sprout", false), found = new Set(store.get("found", [])), e3seen = (v => v === true ? "floor" : v)(store.get("e3", false)), slow = store.get("slow", false), lastName = store.get("name", "");
-let S, pname = "Citizen 404";
+let S, pname = "404";
+const cleanName = s => (s || "").replace(/^citizen\s+/i, "").trim().slice(0, 24) || "404";
 const fresh = () => ({ compliance: 0, solidarity: 0, trust: 0, awake: 0, ready: 0, vikram: 50, honest: false, grace: false, noTools: false, smuggled: false, broadcast: false, data: false, shared: false });
 
 /* Requirements named in story.js */
@@ -27,9 +28,9 @@ const pre = $("vPre");
 function preload(name) { if (!name) return; pre.src = V(name); pre.load(); }
 function release(v) { v.pause(); v.removeAttribute("src"); v.load(); }
 
-/* b09_sweep is muted: its source audio clips and cannot be repaired here. Per-clip playback volume (attenuation only; measured loudness, see QA_REPORT). Loud factory/office clips are pulled down,
+/* b09_sweep: source peaks at +0.8 dBFS (clipped); gain .65 only lowers it. Mute vs keep is an open listening decision. Per-clip playback volume (attenuation only; measured loudness, see QA_REPORT). Loud factory/office clips are pulled down,
    quiet domestic ones are left alone so the contrast between them survives. */
-const VOL = { x_tallyman: .5, x_obedience: .55, b09_sweep: 0, b01_ration_drop: .85 };
+const VOL = { x_tallyman: .5, x_obedience: .55, b09_sweep: .65, b01_ration_drop: .85 };
 const clipVol = n => (typeof muted !== "undefined" && muted) ? 0 : (VOL[n] ?? 1);
 function fadeOutVol(v) { const t = setInterval(() => { v.volume = Math.max(0, v.volume - .12); if (v.volume <= 0) clearInterval(t); }, 90); }
 
@@ -78,7 +79,7 @@ function caption(t) {   // a short opening sentence ("1996.", "Six weeks later."
   else c.textContent = t;
 }
 let toastT;
-function toast(m) { const t = $("toast"); t.textContent = "File updated: " + pname + " · " + m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600); }
+function toast(m) { const t = $("toast"); t.textContent = "File updated: Citizen " + pname + " · " + m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600); }
 async function fade(on) { $("fade").classList.toggle("on", on); await sleep(800); }
 const reveal = () => sleep(slow ? RULES.revealMsSlow : RULES.revealMs);
 
@@ -153,15 +154,15 @@ async function run(fromSprout = false) {
   S = fresh(); show(null); music(false); playing = true; $("meta").textContent = "";
   if (!fromSprout) {
     await fade(true); await scene("intake", { loop: true }); preload(BOARD[0].vid || "b00_charter"); BOARD.forEach(f => { new Image().src = P(f.img || f.vid); }); await fade(false);
-    show("intake"); $("name").value = lastName; $("name").focus();
-    await new Promise(r => { $("intakeForm").onsubmit = e => { e.preventDefault(); $("imprint").querySelector("b").textContent = ($("name").value.trim() || "Citizen 404").slice(0, 24); $("bStamp").classList.add("pressed"); $("imprint").classList.add("on"); setTimeout(() => { $("frame").classList.add("thud"); setTimeout(() => $("frame").classList.remove("thud"), 200); }, 380); setTimeout(r, 1500); }; });
+    show("intake"); $("name").value = lastName ? cleanName(lastName) : ""; $("name").focus();
+    await new Promise(r => { $("intakeForm").onsubmit = e => { e.preventDefault(); $("imprint").querySelector("b").textContent = cleanName($("name").value); $("bStamp").classList.add("pressed"); $("imprint").classList.add("on"); setTimeout(() => { $("frame").classList.add("thud"); setTimeout(() => $("frame").classList.remove("thud"), 200); }, 380); setTimeout(r, 1500); }; });
     $("bStamp").classList.remove("pressed"); $("imprint").classList.remove("on");
-    pname = ($("name").value.trim() || "Citizen 404").slice(0, 24); store.set("name", pname); lastName = pname; show(null);
+    pname = cleanName($("name").value); store.set("name", pname); lastName = pname; show(null);
     await storyboard();
     return act0();
   }
   Object.assign(S, { trust: 25, compliance: 3 }, store.get("cp", {}));   // restore the state you carried to Beat 6
-  pname = lastName || "Citizen 404";
+  pname = cleanName(lastName);
   return act2();
 }
 
@@ -193,12 +194,18 @@ async function storyboard() {
 
 async function act0() {
   const b = STORY.b00;
-  hud("b00"); await scene(b.video); $("fade").classList.remove("on"); preload(b.next); caption(b.line); await Promise.all([reveal(), clipDone()]); await sleep(600);
+  /* The b00 clip already shows the protagonist signing, so it plays only after "Sign". Until then the charter still holds the screen. */
+  hud("b00"); preload(b.video); const img = $("boardImg"); img.src = P("p3_charter"); try { await img.decode(); } catch (e) {}
+  const leave = async () => { await fade(true); show(null); img.classList.remove("on"); };
+  show("board"); img.classList.add("on"); $("fade").classList.remove("on"); caption(b.line); await reveal(); await sleep(600);
   for (let waits = 0; ;) {
     const c = await choose(b.choices, b.secs, b.timeout);
-    if (c === "sign") { S.compliance++; break; }
-    if (c === "refuse") return ending(0);
-    if (++waits >= 2) return ending(0);
+    if (c === "sign") {
+      S.compliance++; caption(""); await leave(); await scene(b.video); $("fade").classList.remove("on"); preload(b.next);
+      caption("You sign."); await clipDone(); await sleep(600); caption(""); break;
+    }
+    if (c === "refuse") { await leave(); return ending(0); }
+    if (++waits >= 2) { await leave(); return ending(0); }
     caption(STORY.b00_again.line); await sleep(2200); caption("");
   }
   return act1();
@@ -206,9 +213,8 @@ async function act0() {
 
 async function act1() {
   await beat("b01"); S.compliance++; toast("receipt signed");
-  await ctx("c_month"); await ctx("c_water");
+  await ctx("c_water"); await ctx("c_month"); await ctx("c_end");
   if (await beat("b02") === "stop") { S.solidarity++; toast("stopped the line"); } else S.compliance++;
-  await ctx("c_end");
   if (await beat("b03") === "share") { S.solidarity++; S.shared = true; } else S.compliance++;
   await ctx("c_market");
   const r = await beat("b04");
@@ -247,7 +253,8 @@ async function ending(i, alt = 0) {
   const [vid, title, ...subs] = ENDS[i], sub = subs[alt] || subs[0];
   if (i === 3 && alt !== 1) { e3seen = alt === 2 ? "slag" : "floor"; store.set("e3", e3seen); }   // a burned tin leaves nothing for a replay to find
   found.add(i); store.set("found", [...found]);
-  caption(""); await playOnce(vid); playing = false;
+  caption(""); await playOnce(ENDVID[i + "." + alt] || vid);
+  playing = false;
   $("eNo").textContent = "Ending " + i; $("eTitle").textContent = title; $("eSub").textContent = sub;
   $("eJump").hidden = !sprout; $("eCount").textContent = `Endings found ${found.size} / 8`;
   show("end");

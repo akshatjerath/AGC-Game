@@ -3,8 +3,8 @@
 The existing game was revised in place. No new framework, no new assets, nothing committed beyond what the author committed, nothing pushed or deployed by this work.
 
 1. **Sequence:** STORY_BRANCH_MAP.md. Intro of 3 clips and 3 stills, 16 decision beats, 6 interludes, 8 endings.
-2. **Media:** 36 videos, 39 images, 1 audio file, 5 fonts. 85 deployable files, 153,364,578 bytes. Details in ASSET_MANIFEST.md.
-3. **Removed:** p12 counterfeit nutrition and p1_field, archived outside the repo. MEDIA_DECISIONS.md.
+2. **Media:** 38 videos, 41 images, 1 audio file, 5 fonts. 89 deployable files, about 154.4 MB. Details in ASSET_MANIFEST.md.
+3. **Removed:** p12 counterfeit nutrition, p1_field and the retired b07, b10, b12 and e7 scenes, archived outside the repo. Eight new pairs installed. MEDIA_DECISIONS.md.
 4. **Premise:** solid NUTRICELL block, bought monthly with wages, water bought separately, seeds prohibited.
 5. **Endings:** conditions in STORY_BRANCH_MAP.md. All eight reached in the 20-route harness.
 6. **QTE timings:** 12.5 s, 23 s, 60 s and 108 s confirmed in the harness log.

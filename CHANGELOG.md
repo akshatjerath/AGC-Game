@@ -1,5 +1,17 @@
 # Changelog
 
+## Release candidate
+b05 choice now reads "Share it. Tell him where it came from." (effects unchanged). b10 caption names the BIOSEC sweep, the restricted archive and the seed-reproduction records. The E6 slag replay caption links the third truck to the earlier buried tin. b07 ownership left unestablished on purpose. No mechanics, media or timings changed.
+
+## Final narrative closure
+NEXUS BIOCORP replaces AGC and the Group everywhere on screen (menu, intake stamp, captions, endings). Character roles introduced in b00, b02, c_market, b05, b10. b00 decided over the Charter still, clip only after Sign. 'Citizen Citizen 404' fixed. b06_warm uses the slag transport clip in the slag replay. Captions for b05, b07, b08, b09, b10, b12, b14, b15 and the E3 slag ending rewritten. Dead black-screen code removed. QTE timings and ending conditions unchanged. Harness gains a guard that flags a route starting while a previous run is active.
+
+## Final media integration
+Eight new image and video pairs installed (b00_charter, p6_middle_class, b07_seed_evidence, b10_nexus_archive, b12_slag_transport, e3_burned_flat, e6_quarry_harvest, e7_collective_exit). References updated in story.js, the two ending variants use their own clips, the black-screen code is removed, and the retired files are archived outside the repo. Captions for b07, b10 and b12 rewritten to match the clips. No QTE timing or ending condition changed. Details: ASSET_MANIFEST.md.
+
+## Continuity pass
+Reordered the early interludes (b01, water, p7, p8, then b02), rewrote captions and two b07 choice labels, added conditional b15, b12 and b14 captions, black-screen E3 burn endings and an existing quarry clip for the E6 slag variant, and changed the last E4 line. Table and open questions: NARRATIVE_CONTINUITY.md. No QTE, decision, ending condition or media file changed.
+
 ## Polish pass
 - Stale choices: the choice panel and the intro Next/Skip block are now `inert` and emptied whenever they are not in use, so interludes hold no focusable or clickable old buttons.
 - Keyboard hint is contextual: Space and Next during the intro, the number keys during a choice, only Pause elsewhere.

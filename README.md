@@ -1,6 +1,6 @@
 # The Last Harvest (2043)
 
-A picture-driven choose-your-own-adventure about seeds, quotas and a corporation that owns every harvest. In 2043 the Group sells NUTRICELL, a compressed ration block, by the month; wages decide how much a household gets. A short intro (three clips, three stills) sets up the world before the first choice, and brief interludes carry the context between decisions. 16 decision beats, 8 endings.
+A picture-driven choose-your-own-adventure about seeds, quotas and a corporation that owns every harvest. In 2043 NEXUS BIOCORP sells NUTRICELL, a compressed ration block, by the month; wages decide how much a household gets. A short intro (three clips, three stills) sets up the world before the first choice, and brief interludes carry the context between decisions. 16 decision beats, 8 endings.
 
 **Play:** [https://akshatjerath.github.io/AGC-Game/](https://akshatjerath.github.io/AGC-Game/) (or open `index.html` in Chrome).
 
