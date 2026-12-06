@@ -1,11 +1,11 @@
 # Open questions
 
-1. **E1**: no regeneration needed (see MEDIA_DECISIONS). Say so if you want the stronger "green terrace" version anyway; a prompt direction is written there.
-2. **`compliance`**: still counted, still saved in the checkpoint, no ending reads it. Kept as harmless legacy state (removing it changes the save shape for no player benefit). Remove later if you prefer a clean variable list.
-3. **`vikram`**: affects the b15 caption only; kept.
-4. **p12 counterfeit nutrition**: unwired and still in `videos/` and `images/`. Keep as optional or delete from production.
-5. **Wording check**: the new captions (b02 Old Miller, b06 guava seed, interludes) are my reading of the corrected brief; confirm tone and the "guava seed" claim against the CRIT story.
-6. **Audio**: not listened to by ear. A human pass should confirm there is no stray AI speech or music in the new clips, and may want the quiet endings raised.
-7. **b09_sweep** clips at the source (+0.8 dBFS peak); only attenuated, not repaired.
-8. **Archive and deletion**: `incoming_media/` is deleted from the working tree (still in git history). Nothing is committed.
-9. **Save key prefix `idle_`** kept for old saves.
+0. **B03 to B04.** The reported stall after "Split your ration" did not reproduce: it reached Meera's parcel in the browser and in the harness. A likely real cause was the hidden-tab timer and paused-clip handling, which is fixed. No deadlock was found in the B03 code path. Retest by hand after a hidden-tab switch during an interlude.
+1. **Audio listening pass.** Nobody has listened to the clips. Someone should check for stray AI speech or music in the new clips, the b09_sweep clipping, the quiet endings (E1, E3, E6, E7) and the menu loop point. Files are listed in QA_REPORT.md.
+2. **b09_sweep.** The source peaks at +0.8 dBFS and is now muted. Decide after listening whether to restore it or supply a clean ambience.
+3. **`compliance`.** Still counted and saved in the checkpoint, and no ending reads it. Removing it would change the save shape for no player benefit. Remove it later if a clean variable list matters.
+4. **`vikram`.** Changes the b15 caption only.
+5. **Save key prefix.** `idle_` is kept so old saves still load.
+6. **Other browsers and devices.** Firefox, Safari/WebKit and real touch devices are untested.
+7. **GitHub Pages workflow.** The new `_site` build step has not run on GitHub yet. Check the first deploy after approval.
+8. **Large deploy.** The deployment is 146 MiB, mostly video. Fine for Pages, but slow on mobile data. Smaller encodes would help if that matters.

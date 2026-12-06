@@ -35,6 +35,213 @@
       "lastAccessed": "2026-12-06T15:17:36.920Z",
       "accessCount": 0,
       "expiresAt": "2027-01-05T15:17:36.920Z"
+    },
+    "cmd-1796573501304": {
+      "key": "cmd-1796573501304",
+      "value": "{\"command\":\"git branch --show-current && git status --short | head -40 && cat .github/workflows/static.yml && (netstat -ano | grep :8123 | head -3); where ffmpeg 2>&1 | head -2\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:11:41.304Z",
+      "lastAccessed": "2026-12-06T16:11:41.304Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:11:41.304Z"
+    },
+    "cmd-1796573505130": {
+      "key": "cmd-1796573505130",
+      "value": "{\"command\":\"git log --oneline | head -5; git status --short | wc -l; git status --short | grep -v '^ M .agentic\\\\|claude-flow' | head -30; ls\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:11:45.130Z",
+      "lastAccessed": "2026-12-06T16:11:45.130Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:11:45.130Z"
+    },
+    "cmd-1796573508734": {
+      "key": "cmd-1796573508734",
+      "value": "{\"command\":\"git show --stat --oneline HEAD | tail -15; grep -c \\\"Monthly NUTRICELL\\\" story.js; ls videos | wc -l; ls images | wc -l; du -sb videos images audio fonts | cat\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:11:48.734Z",
+      "lastAccessed": "2026-12-06T16:11:48.734Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:11:48.734Z"
+    },
+    "cmd-1796573515519": {
+      "key": "cmd-1796573515519",
+      "value": "{\"command\":\"python - <<'E'\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:11:55.519Z",
+      "lastAccessed": "2026-12-06T16:11:55.519Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:11:55.519Z"
+    },
+    "cmd-1796573520128": {
+      "key": "cmd-1796573520128",
+      "value": "{\"command\":\"grep -n \\\"['\\\\\\\"]/[a-z]\\\" game.js | grep -v \\\"//\\\\|</\\\" | head -5; echo ---; grep -c . README.md; grep -n \\\"—\\\" *.md story.js index.html game.js style.css | wc -l\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:12:00.128Z",
+      "lastAccessed": "2026-12-06T16:12:00.128Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:12:00.128Z"
+    },
+    "cmd-1796573559654": {
+      "key": "cmd-1796573559654",
+      "value": "{\"command\":\"cd \\\"C:/Users/skull/AppData/Local/Temp/claude/s/208260419266/scratchpad\\\" && ls; head -30 server.js\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:12:39.654Z",
+      "lastAccessed": "2026-12-06T16:12:39.654Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:12:39.654Z"
+    },
+    "cmd-1796573615238": {
+      "key": "cmd-1796573615238",
+      "value": "{\"command\":\"cd \\\"C:/Users/skull/AppData/Local/Temp/claude/s/208260419266/scratchpad\\\" && grep -n \\\"location.search\\\\|URLSearchParams\\\\|__results\\\\|__done\\\\|window.__\\\" harness_body.js | head -20; ls -la harness.html\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:13:35.238Z",
+      "lastAccessed": "2026-12-06T16:13:35.238Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:13:35.238Z"
+    },
+    "cmd-1796573698418": {
+      "key": "cmd-1796573698418",
+      "value": "{\"command\":\"grep -n \\\"async function ctx\\\" -A14 game.js; grep -n \\\"sleep\\\\b\\\" game.js | head -8; sed -n 5,18p \\\"C:/Users/skull/AppData/Local/Temp/claude/s/208260419266/scratchpad/harness_body.js\\\"\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:14:58.418Z",
+      "lastAccessed": "2026-12-06T16:14:58.418Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:14:58.418Z"
+    },
+    "cmd-1796573913174": {
+      "key": "cmd-1796573913174",
+      "value": "{\"command\":\"for f in README STORY_BRANCH_MAP ASSET_MANIFEST MEDIA_DECISIONS QA_REPORT CHANGELOG; do echo \\\"=== $f\\\"; cat $f.md; done\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:18:33.174Z",
+      "lastAccessed": "2026-12-06T16:18:33.174Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:18:33.174Z"
+    },
+    "cmd-1796573921636": {
+      "key": "cmd-1796573921636",
+      "value": "{\"command\":\"cd /e/Github/AGC-Game_archive/2026-12-06_final-revision && for d in */; do echo \\\"$d $(find \\\"$d\\\" -type f | wc -l) $(du -sb \\\"$d\\\" | cut -f1)\\\"; done; ls removed_from_production; cd ../../AGC-Game && ls -la index.html style.css story.js game.js | awk '{print $5,$9}'\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:18:41.636Z",
+      "lastAccessed": "2026-12-06T16:18:41.636Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:18:41.636Z"
+    },
+    "cmd-1796573969462": {
+      "key": "cmd-1796573969462",
+      "value": "{\"command\":\"python - <<'E'\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:19:29.462Z",
+      "lastAccessed": "2026-12-06T16:19:29.462Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:19:29.462Z"
+    },
+    "cmd-1796574099828": {
+      "key": "cmd-1796574099828",
+      "value": "{\"command\":\"git status --short | grep -v \\\"agentic-qe\\\\|claude-flow\\\"; git diff --stat -- . ':!.agentic-qe' ':!.claude-flow' | tail -12; taskkill //PID 37720 //F 2>&1 | head -1\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:21:39.828Z",
+      "lastAccessed": "2026-12-06T16:21:39.828Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:21:39.828Z"
+    },
+    "cmd-1796574253087": {
+      "key": "cmd-1796574253087",
+      "value": "{\"command\":\"grep -n \\\"\\\\.topline\\\" style.css | head; python - <<'E'\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:24:13.087Z",
+      "lastAccessed": "2026-12-06T16:24:13.087Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:24:13.087Z"
+    },
+    "cmd-1796574264611": {
+      "key": "cmd-1796574264611",
+      "value": "{\"command\":\"python - <<'E'\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:24:24.611Z",
+      "lastAccessed": "2026-12-06T16:24:24.611Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:24:24.611Z"
+    },
+    "cmd-1796574272933": {
+      "key": "cmd-1796574272933",
+      "value": "{\"command\":\"python - <<'E'\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:24:32.933Z",
+      "lastAccessed": "2026-12-06T16:24:32.933Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:24:32.933Z"
+    },
+    "cmd-1796574277791": {
+      "key": "cmd-1796574277791",
+      "value": "{\"command\":\"sed -i 's/Broadcast the sterility data/Broadcast the seed records/' story.js && grep -n \\\"sterile\\\\|sterility\\\" *.md story.js | head\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:24:37.791Z",
+      "lastAccessed": "2026-12-06T16:24:37.791Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:24:37.791Z"
+    },
+    "cmd-1796574284072": {
+      "key": "cmd-1796574284072",
+      "value": "{\"command\":\"cd \\\"C:/Users/skull/AppData/Local/Temp/claude/s/208260419266/scratchpad\\\" && (node server.js \\\"E:/Github/AGC-Game\\\" 8123 > /dev/null 2>&1 &) ; sleep 1; curl -s -o /dev/null -w \\\"%{http_code}\\\" http://localhost:8123/index.html\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:24:44.072Z",
+      "lastAccessed": "2026-12-06T16:24:44.072Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:24:44.072Z"
+    },
+    "cmd-1796574332237": {
+      "key": "cmd-1796574332237",
+      "value": "{\"command\":\"cd \\\"C:/Users/skull/AppData/Local/Temp/claude/s/208260419266/scratchpad\\\" && head -c 600 mkharness.js; grep -c 'class=\\\"hints\\\"' harness.html\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:25:32.237Z",
+      "lastAccessed": "2026-12-06T16:25:32.237Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:25:32.237Z"
+    },
+    "cmd-1796574335555": {
+      "key": "cmd-1796574335555",
+      "value": "{\"command\":\"cd \\\"C:/Users/skull/AppData/Local/Temp/claude/s/208260419266/scratchpad\\\" && node mkharness.js \\\"E:/Github/AGC-Game\\\" harness.html; grep -c 'id=\\\"hint\\\"' harness.html\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:25:35.555Z",
+      "lastAccessed": "2026-12-06T16:25:35.555Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:25:35.555Z"
+    },
+    "cmd-1796574551801": {
+      "key": "cmd-1796574551801",
+      "value": "{\"command\":\"cd \\\"C:/Users/skull/AppData/Local/Temp/claude/s/208260419266/scratchpad\\\" && cat audio.html | head -40\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:29:11.801Z",
+      "lastAccessed": "2026-12-06T16:29:11.801Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:29:11.801Z"
+    },
+    "cmd-1796574570864": {
+      "key": "cmd-1796574570864",
+      "value": "{\"command\":\"python - <<'E'\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:29:30.864Z",
+      "lastAccessed": "2026-12-06T16:29:30.864Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:29:30.864Z"
+    },
+    "cmd-1796574575892": {
+      "key": "cmd-1796574575892",
+      "value": "{\"command\":\"python - <<'E'\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:29:35.892Z",
+      "lastAccessed": "2026-12-06T16:29:35.892Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:29:35.892Z"
+    },
+    "cmd-1796574600408": {
+      "key": "cmd-1796574600408",
+      "value": "{\"command\":\"python - <<'E'\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-06T16:30:00.408Z",
+      "lastAccessed": "2026-12-06T16:30:00.408Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-05T16:30:00.408Z"
     }
   },
   "version": "3.0.0"

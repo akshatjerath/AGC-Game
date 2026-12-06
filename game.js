@@ -4,7 +4,7 @@ const V = n => `videos/${n}.mp4`, P = n => `images/${n}.jpg`;
 const $ = id => document.getElementById(id);
 let paused = false, playing = false;
 /* sleep that stops counting while paused or the tab is hidden */
-const sleep = ms => new Promise(r => { let left = ms, last = performance.now(); const t = setInterval(() => { const now = performance.now(); if (!paused && !document.hidden) left -= now - last; last = now; if (left <= 0) { clearInterval(t); r(); } }, 50); });
+const sleep = ms => new Promise(r => { let left = ms, last = performance.now(); const t = setInterval(() => { const now = performance.now(); if (!paused && !document.hidden && now - last < 1000) left -= now - last; last = now; if (left <= 0) { clearInterval(t); r(); } }, 50); });
 const store = {
   get(k, d) { try { const v = localStorage.getItem("idle_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem("idle_" + k, JSON.stringify(v)); } catch (e) {} }
@@ -12,7 +12,7 @@ const store = {
 
 let sprout = store.get("sprout", false), found = new Set(store.get("found", [])), e3seen = (v => v === true ? "floor" : v)(store.get("e3", false)), slow = store.get("slow", false), lastName = store.get("name", "");
 let S, pname = "Citizen 404";
-const fresh = () => ({ compliance: 0, solidarity: 0, trust: 0, awake: 0, ready: 0, vikram: 50, honest: false, grace: false, noTools: false, smuggled: false, broadcast: false, data: false });
+const fresh = () => ({ compliance: 0, solidarity: 0, trust: 0, awake: 0, ready: 0, vikram: 50, honest: false, grace: false, noTools: false, smuggled: false, broadcast: false, data: false, shared: false });
 
 /* Requirements named in story.js */
 const REQ = {
@@ -27,9 +27,9 @@ const pre = $("vPre");
 function preload(name) { if (!name) return; pre.src = V(name); pre.load(); }
 function release(v) { v.pause(); v.removeAttribute("src"); v.load(); }
 
-/* Per-clip playback volume (attenuation only; measured loudness, see QA_REPORT). Loud factory/office clips are pulled down,
+/* b09_sweep is muted: its source audio clips and cannot be repaired here. Per-clip playback volume (attenuation only; measured loudness, see QA_REPORT). Loud factory/office clips are pulled down,
    quiet domestic ones are left alone so the contrast between them survives. */
-const VOL = { x_tallyman: .5, x_obedience: .55, b09_sweep: .65, b01_ration_drop: .85 };
+const VOL = { x_tallyman: .5, x_obedience: .55, b09_sweep: 0, b01_ration_drop: .85 };
 const clipVol = n => (typeof muted !== "undefined" && muted) ? 0 : (VOL[n] ?? 1);
 function fadeOutVol(v) { const t = setInterval(() => { v.volume = Math.max(0, v.volume - .12); if (v.volume <= 0) clearInterval(t); }, 90); }
 
@@ -43,6 +43,7 @@ function scene(name, { loop = false, muted = false } = {}) {
     const go = async () => {
       if (started) return; started = true; el.oncanplay = null;
       try { await el.play(); } catch (e) { el.muted = true; try { await el.play(); } catch (_) {} }
+      if (paused || document.hidden) el.pause();
       el.classList.add("on"); cur.classList.remove("on");
       const old = cur; cur = el; nxt = old; fadeOutVol(old);   // no two soundtracks at full level during the crossfade
       setTimeout(() => { if (old !== cur) release(old); }, 950);
@@ -81,12 +82,14 @@ function toast(m) { const t = $("toast"); t.textContent = "File updated: " + pna
 async function fade(on) { $("fade").classList.toggle("on", on); await sleep(800); }
 const reveal = () => sleep(slow ? RULES.revealMsSlow : RULES.revealMs);
 
+const HINT_PLAY = '<span><b class="num">P</b> Pause</span>';
+function hint(h) { $("hint").innerHTML = h; }
 function choose(items, secs, timeoutVal) {
   if (secs < 30) secs = 12.5;   // every normal choice: 12.5 s (Beat 15 keeps its long wait)
   if (slow) secs = Math.round(secs * RULES.slowTimerFactor);
   return new Promise(res => {
     const box = $("choices"), opts = $("opts"), bar = $("bar").firstElementChild;
-    opts.innerHTML = "";
+    opts.innerHTML = ""; box.inert = false;
     const live = [];
     items.forEach(([label, val, req, why], i) => {
       const ok = !req || REQ[req]();
@@ -102,7 +105,7 @@ function choose(items, secs, timeoutVal) {
     document.addEventListener("keydown", key);
     let used = 0, last = performance.now(), raf, over = false;
     const tick = now => {
-      if (!document.hidden && !paused) used += now - last;
+      if (!document.hidden && !paused && now - last < 250) used += now - last;
       last = now;
       const p = 1 - used / (secs * 1000);
       bar.style.transform = `scaleX(${Math.max(0, p)})`;
@@ -114,8 +117,9 @@ function choose(items, secs, timeoutVal) {
       const idx = items.findIndex(it => it[1] === v);
       if (idx >= 0) opts.children[idx].classList.add("picked");
       setTimeout(() => { bar.style.transform = "scaleX(0)"; box.classList.remove("on"); }, 220);
-      setTimeout(() => res(v), 520);
+      setTimeout(() => { box.inert = true; opts.innerHTML = ""; hint(HINT_PLAY); res(v); }, 520);
     }
+    hint(`<span><b class="num">${live.filter(x => x !== undefined).length > 1 ? "1–" + items.length : "1"}</b> Select choice</span><span><b class="num">P</b> Pause</span>`);
     box.classList.add("on"); raf = requestAnimationFrame(tick);
   });
 }
@@ -140,7 +144,7 @@ async function beat(id) {
 /* Context interlude from story.js (c_*): short clip and caption, no choice, no timer. Capped so it never drags. */
 async function ctx(id) {
   const c = STORY[id];
-  await scene(c.video); preload(c.next); caption(c.line);
+  await scene(c.video); preload(c.next); caption(typeof c.line === "function" ? c.line() : c.line);
   await Promise.all([Promise.race([clipDone(), sleep(5500)]), sleep(2800)]); await sleep(700); caption("");
 }
 
@@ -170,7 +174,7 @@ async function storyboard() {
   btn.onclick = next; skipBtn.onclick = () => { skip = true; const g = go; go = null; g && g(); };
   document.addEventListener("keydown", key);
   skipBtn.hidden = !store.get("board", false);
-  show("board"); nav.classList.add("on"); $("ledger").classList.add("board");
+  show("board"); nav.inert = false; hint('<span><b class="num">Space</b> Next</span><span><b class="num">P</b> Pause</span>'); nav.classList.add("on"); $("ledger").classList.add("board");
   for (let i = 0; i < BOARD.length && !skip; i++) {
     const f = BOARD[i];
     img.classList.remove("on"); caption(""); await sleep(280);
@@ -184,7 +188,7 @@ async function storyboard() {
     await new Promise(r => { go = r; });
   }
   document.removeEventListener("keydown", key); store.set("board", true);
-  nav.classList.remove("on"); $("ledger").classList.remove("board"); caption(""); await fade(true); show(null); img.classList.remove("on"); $("board").style.background = "";
+  nav.classList.remove("on"); nav.inert = true; hint(HINT_PLAY); $("ledger").classList.remove("board"); caption(""); await fade(true); show(null); img.classList.remove("on"); $("board").style.background = "";
 }
 
 async function act0() {
@@ -205,7 +209,7 @@ async function act1() {
   await ctx("c_month"); await ctx("c_water");
   if (await beat("b02") === "stop") { S.solidarity++; toast("stopped the line"); } else S.compliance++;
   await ctx("c_end");
-  if (await beat("b03") === "share") S.solidarity++; else S.compliance++;
+  if (await beat("b03") === "share") { S.solidarity++; S.shared = true; } else S.compliance++;
   await ctx("c_market");
   const r = await beat("b04");
   if (r === "report") { await beat("tally"); return ending(4); }
@@ -307,6 +311,7 @@ function setPause(on) {
   paused = on; $("pause").classList.toggle("show", on); $("bPause").textContent = on ? "Resume" : "Pause";
   on ? cur.pause() : cur.play().catch(() => {});
 }
+document.addEventListener("visibilitychange", () => { if (!playing && document.hidden) $("music").pause(); if (document.hidden) cur.pause(); else if (!paused) { cur.play().catch(() => {}); if (!playing) music(true); } });
 $("bPause").onclick = () => setPause(!paused);
 $("pResume").onclick = () => setPause(false);
 $("pMenu").onclick = () => location.reload();   // progress (endings, name) is already saved

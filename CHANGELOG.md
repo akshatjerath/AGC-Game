@@ -1,35 +1,33 @@
 # Changelog
 
-## Corrective pass (2026-12-06)
-Corrected source of truth: NUTRICELL is a compressed solid ration block bought monthly with wages; households divide it themselves; not a subscription; water is separate.
+## Polish pass
+- Stale choices: the choice panel and the intro Next/Skip block are now `inert` and emptied whenever they are not in use, so interludes hold no focusable or clickable old buttons.
+- Keyboard hint is contextual: Space and Next during the intro, the number keys during a choice, only Pause elsewhere.
+- Timer bar is 4 px (was 2 px) with a stronger track. Position and durations are unchanged.
+- Timers: a QTE no longer loses time when the tab returns from hidden (a long frame gap is ignored), and `sleep` ignores gaps over 1 s. A hidden tab pauses the clip and the menu music and resumes them when it is visible and the game is not paused. A clip that finishes loading while paused or hidden no longer starts playing.
+- Mobile: the sound, pause and fullscreen controls sit above the full-screen menu overlay.
+- Captions: b01 (you buy what your wages cover and it must last the month), b02 choice ("Stop the belt. Call for medical help."), b05 (real fruit, you can keep the seed either way), b07 (the label explains why licensed seeds cannot reproduce), b10 (seed programme records), b11 (Meera will hear who bought it), b14 choice ("seed records"). Two small memory lines: sharing your ration at b03 changes the market interlude, and protecting Meera at b08 changes the b12 caption. New state flag `shared`.
+- b09_sweep audio muted because the source clips and cannot be repaired here.
+- Not done: the optional "Your decisions" ending summary, new audio layers (no assets), a master volume control.
 
-### Media
-- 9 held clips and their stills installed from the archive (stills converted PNG→JPEG 1280×720). p12 present, unwired.
+## Final release QA (2026-12-06)
+- `.github/workflows/static.yml` now copies only runtime files into `_site` and uploads that folder. Dev reports are no longer published.
+- p1_field and p12 counterfeit nutrition archived and removed from production. New p3 charter image installed.
+- Landscape layout: below 520 px height the caption moves into a column beside the frame so a second line is no longer cut off. Portrait and tablet layouts are unchanged.
+- Menu tag line and footer hint rewritten; boardImg gets a data-URI placeholder src.
+- Reports and README updated to the actual state. Checked layouts at 1440x900, 1024x768, 768x1024, 390x844 and 844x390, and re-ran the 20-route harness.
+- No QTE timing, choice panel or ending logic changed. No new media. No commit, push or deploy.
 
-### Flow
-- Intro is now 3 clips (p10, p5, p9) + 3 stills (p2, p3, p4), player-paced with Next / Skip intro. The p1 still is no longer shown (the p10 clip carries it).
-- 6 no-choice interludes added between existing beats (p7, b01a, p8, b03a, p6, p11), each capped at 5.5 s. No new QTEs, no new choices, no timer changes.
+## Corrective pass
+NUTRICELL is a solid compressed block bought monthly with wages. Households divide it across the month. It is not a subscription, and water is bought separately.
 
-### Captions
-- b01 "Monthly NUTRICELL purchase… Your wages decide the weight."
-- b02 Old Miller now collapses from short rations and long shifts (not from NUTRICELL itself).
-- b03 "Payday is days away." b04 "Meera slips you a parcel". b05 "Real fruit, in a house that has only blocks." b06 says a guava seed sprouted and keeping seeds is a crime. b11 says the badge buys fresh food and clean water.
-- Storyboard captions rewritten to explain wages, blocks and the Charter.
+- Intro is three clips (p10, p5, p9) and three stills (p2, p3, p4), advanced with Next or Skip intro.
+- Six interludes with no choice and no timer (p7, b01a, p8, b03a, p6, p11), each capped at 5.5 s.
+- Captions rewritten for b01 to b06, b11, the storyboard and the endings. Old Miller collapses from short rations and long shifts.
+- E4 promotion buys fresh produce and clean water. E5 is continued employment and dependence. E1 caption matches the clip.
+- E3 burn text depends on whether the tin was buried. Only a surviving seed is saved for E6, and E6 has a slag variant.
+- Audio: gain reduced on four loud clips, outgoing clip fades during crossfades, menu music lowered with a faded loop tail.
+- Code: `ctx()` for interludes, the storyboard accepts clips, `ending(i, alt)` takes a variant.
 
-### Endings
-- E4: promotion buys fresh produce and clean water. E5: continued job, monthly purchases, dependence. E1 caption matches what the clip shows.
-- E3 burn route: text depends on whether the tin was buried (alt 2: survives) or kept (alt 1: destroyed). Only a surviving seed is saved for E6; E6 has a "slag" variant. Old saves read as the floorboard seed.
-- E0, E2, E7 unchanged. E7 still needs the tin kept.
-
-### Audio
-- Per-clip attenuation for the four loud clips; outgoing clip fades during crossfades; menu music lowered and its loop tail faded.
-
-### Code
-- `ctx()` for interludes; storyboard supports clips; `ending(i, alt)` takes a variant index.
-
-### Not changed
-QTE timings, choice panel, mobile fix, skip fix, character identities, architecture, save key prefix.
-No commit, push or deploy; no new assets generated.
-
-## Earlier pass (2026-12-06)
-Title and 2043 alignment; E0 second person; b15 caption variant; E7 requires tin not buried; 12 scene replacements; mobile/landscape layout fixes; storyboard Skip fix.
+## Earlier pass
+Title and 2043 alignment, E0 in second person, b15 caption variant, E7 requires the tin not buried, 12 scene replacements, mobile and landscape fixes, storyboard Skip fix.

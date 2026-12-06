@@ -13,6 +13,8 @@ A picture-driven choose-your-own-adventure about seeds, quotas and a corporation
 | `game.js` | The engine: video crossfades, timers, flags, saved endings |
 | `videos/` `images/` `audio/` `fonts/` | Scene clips, posters, menu music, bundled typefaces |
 
+The GitHub Pages workflow publishes only `index.html`, `style.css`, `story.js`, `game.js`, `audio/`, `fonts/`, `images/` and `videos/`. The reports stay in the repo and are not deployed.
+
 Keys: **1–3** pick a choice, **Space / Enter** next storyboard frame, **P / Esc** pause, **F** fullscreen.
 
 Project documents: `GAME_FINAL_REPORT.md`, `STORY_BRANCH_MAP.md`, `ASSET_MANIFEST.md`, `MEDIA_DECISIONS.md`, `QA_REPORT.md`, `CHANGELOG.md`, `OPEN_QUESTIONS.md`.

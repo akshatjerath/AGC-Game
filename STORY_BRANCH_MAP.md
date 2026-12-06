@@ -1,4 +1,6 @@
-# Story branch map (verified against game.js `run` / `storyboard` / `act0` / `act1` / `act2`)
+# Story branch map
+
+Checked against `run`, `storyboard`, `act0`, `act1` and `act2` in game.js.
 
 ## Actual gameplay sequence
 ```
@@ -16,8 +18,8 @@ b01 monthly NUTRICELL purchase (sign only)
   ctx b01a water is sold separately                (no choice)
 b02 Old Miller collapses (short rations, long shifts): feed | stop
   ctx p8  day 26, one block left                   (no choice)
-b03 coworker's tin empty: share | keep
-  ctx b03a underground market, real fruit          (no choice)
+b03 coworker's tin empty: share (sets `shared`) | keep
+  ctx b03a underground market, real fruit          (no choice; line changes if you shared at b03)
 b04 Meera's parcel: hide | report | dump
       report ─► tally ─► E4        dump ─► obey ─► E5
       hide: trust +25
@@ -32,12 +34,12 @@ b10 archive: copy (needs awake ≥ 2; data, ready +25) | leave
   ctx p6  middle-income table                      (no choice)
   ctx p11 licensed fresh produce and clean water   (no choice)
 b11 badge: refuse (noTools) | buy (trust −20)
-b12 truck: bury (needs trust > 20; smuggled, ready +20) | keep
+b12 truck (caption notes Meera's word if you gave grace at b08): bury (needs trust > 20; smuggled, ready +20) | keep
 b13 ledger (ready += solidarity × 10, cap 100)
 b14 broadcast: cast (needs data) | silent
 b15 stairwell: surrender | burn | timeout = wait
 ```
-16 decision beats and all QTEs are unchanged. The 6 interludes have no timer and no choice. p12 (counterfeit nutrition) is not played.
+16 decision beats and all QTEs are unchanged. The 6 interludes have no timer and no choice. p12 (counterfeit nutrition) was removed from the game.
 
 ## Final ending conditions
 
@@ -62,6 +64,6 @@ b15 stairwell: surrender | burn | timeout = wait
 With the tin kept and the b15 wait left to run out: E7. After burying the tin at b12 the same route reaches E1 (or E2) instead; tested both.
 
 ## Variables
-- `compliance`: incremented, saved in the jump checkpoint, never read by an ending. Kept as harmless legacy state; see OPEN_QUESTIONS.
+- `compliance`: incremented, saved in the jump checkpoint, never read by an ending. Kept as legacy state; see OPEN_QUESTIONS.
 - `vikram`: changes the b15 caption; also saved in the checkpoint.
 - Others gate choices or endings as listed above. Thresholds live in `RULES` in story.js.

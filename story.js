@@ -18,11 +18,11 @@ const STORY = {
          choices: [["Sign the Charter", "sign"], ["Refuse", "refuse"]] },
   b00_again: { line: "The representative holds the pen out again." },
 
-  b01: { video: "b01_ration_drop", line: "Monthly NUTRICELL purchase, Citizen {name}. Your wages decide the weight.", secs: 10, timeout: "sign", next: "p7_monthly_rationing",
+  b01: { video: "b01_ration_drop", line: "Monthly NUTRICELL purchase, Citizen {name}. You buy what your wages cover, and it has to last the month.", secs: 10, timeout: "sign", next: "p7_monthly_rationing",
          choices: [["Sign: “Thank you for the harvest”", "sign"]] },
 
   b02: { video: "b02_line4", line: "Old Miller collapses, weak from short rations and long shifts. “Keep the line moving.”", secs: 7, timeout: "feed", next: "p8_end_of_month",
-         choices: [["Keep feeding the belt", "feed"], ["Stop the belt, call the med-drum", "stop"]] },
+         choices: [["Keep feeding the belt", "feed"], ["Stop the belt. Call for medical help.", "stop"]] },
 
   b03: { video: "b03_short_rations", line: "A coworker's tin comes up empty. Payday is days away.", secs: 10, timeout: "keep", next: "b03a_underground_market",
          choices: [["Split your ration", "share"], ["Keep it", "keep"]] },
@@ -31,7 +31,7 @@ const STORY = {
   c_month: { video: "p7_monthly_rationing", line: "Each household decides how to stretch its blocks across the month.", next: "b01a_water_allocation" },
   c_water: { video: "b01a_water_allocation", line: "Water is sold separately, and the Group meters it.", next: "b02_line4" },
   c_end:   { video: "p8_end_of_month", line: "Day 26. One block left, and wages are four days away.", next: "b03_short_rations" },
-  c_market:{ video: "b03a_underground_market", line: "Real fruit still trades in the alleys, out of the Group's sight.", next: "b04_meera_package" },
+  c_market:{ video: "b03a_underground_market", line: () => S.shared ? "Someone you shared with mentions where real fruit still trades, out of the Group's sight." : "Real fruit still trades in the alleys, out of the Group's sight.", next: "b04_meera_package" },
   c_mid:   { video: "p6_middle_class", line: "A middle-income table: more blocks and more flavours, because they can pay for them.", next: "p11_licensed_fresh_food_store" },
   c_fresh: { video: "p11_licensed_fresh_food_store", line: "Licensed fresh produce and cleaner water are sold only to the privileged.", next: "b11_badge" },
 
@@ -41,14 +41,14 @@ const STORY = {
   tally: { video: "x_tallyman", line: "Supervisor Vane approves your promotion." },
   obey:  { video: "x_obedience", line: "Every quota met, every shift logged." },
 
-  b05: { video: "b05_unit4b_vikram", line: "Vikram: “I'm not hungry.” Meera's guava is in your coat. Share it or eat it, the seed stays yours either way.", secs: 10, timeout: "eat", next: "b06_sprout",
+  b05: { video: "b05_unit4b_vikram", line: "Vikram: “I'm not hungry.” Meera's guava is in your coat: real fruit, seed and all. Share it or eat it, you can keep the seed either way.", secs: 10, timeout: "eat", next: "b06_sprout",
          choices: [["Share a sliver, tell him where it came from", "share"], ["Eat it all", "eat"]] },
 
   b06_warm: { video: "b06_sprout", line: () => e3seen === "slag" ? "The soil under the slag is already warm. Someone was here before you." : "The floorboard is already warm. Someone was here before you." },
   b06: { video: "b06_sprout", line: "Six weeks later. A seed from Meera's guava has taken root.", secs: 10, timeout: "hide", next: "b07_torn_label",
          choices: [["Hide and water it", "hide"]] },
 
-  b07: { video: "b07_torn_label", line: "“They built it to die.”", secs: 10, timeout: "burn", next: "b08_meera_panics",
+  b07: { video: "b07_torn_label", line: "The torn label explains why the Group's licensed seeds cannot reproduce.", secs: 10, timeout: "burn", next: "b08_meera_panics",
          choices: [["Hide it under the floor", "hide"], ["Burn it", "burn"]] },
 
   b08: { video: "b08_meera_panics", line: "Scent tags on the case. Meera thinks she'll be traced.", secs: 10, timeout: "away", next: "b09_sweep",
@@ -57,19 +57,19 @@ const STORY = {
   b09: { video: "b09_sweep", line: "“Unsanctioned biological activity. Open all floorboards.”", secs: 7, timeout: "stay", next: "b10_archive",
          choices: [["Slip out during the sweep", "slip"], ["Stay and hold the floorboard", "stay"]] },
 
-  b10: { video: "b10_archive", line: "A sealed lab. The sterility data is still on a drive.", secs: 10, timeout: "leave", next: "p6_middle_class",
+  b10: { video: "b10_archive", line: "A sealed lab. The drive holds the Group's seed programme records and the restrictions built into its seeds.", secs: 10, timeout: "leave", next: "p6_middle_class",
          choices: [["Copy the data", "copy", "awake3", "you burned the torn label"], ["Leave it", "leave"]] },
 
-  b11: { video: "b11_badge", line: "A Terrace District badge, for a price: fresh food and clean water.", secs: 10, timeout: "refuse", next: "b12_truck3",
+  b11: { video: "b11_badge", line: "A Terrace District badge, for a price: fresh food and clean water. Meera will hear who bought it.", secs: 10, timeout: "refuse", next: "b12_truck3",
          choices: [["Refuse the badge", "refuse"], ["Buy it", "buy"]] },
 
-  b12: { video: "b12_truck3", line: "“Third truck. The driver doesn't check the cinders.”", secs: 10, timeout: "keep", next: "b13_ledger",
+  b12: { video: "b12_truck3", line: () => S.grace ? "“Third truck. The driver doesn't check the cinders.” Meera passed the word along." : "“Third truck. The driver doesn't check the cinders.”", secs: 10, timeout: "keep", next: "b13_ledger",
          choices: [["Bury the tin under the slag", "bury", "trusted", "Meera no longer trusts you"], ["Keep the tin", "keep"]] },
 
   b13: { video: "b13_ledger", line: "The ledger is read in the square.", next: "b14_broadcast" },
 
   b14: { video: "b14_broadcast", line: "The district loudspeakers. One switch.", secs: 10, timeout: "silent", next: "b15_stairwell",
-         choices: [["Broadcast the sterility data", "cast", "hasData", "you never copied the archive"], ["Stay silent", "silent"]] },
+         choices: [["Broadcast the seed records", "cast", "hasData", "you never copied the archive"], ["Stay silent", "silent"]] },
 
   b15: { video: "b15_stairwell", secs: 60, timeout: "wait",
          line: () => S.vikram < 50 ? "Boots on the stairs. Vikram's hand, thin as paper, covers yours. Waiting is a decision too."   // you ate the guava alone (b05)
