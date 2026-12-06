@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "modVersion": "3.15.12",
+  "summary": "Guards AQE learning data (.agentic-qe/*.db, -wal, -shm, *.rvf) from rm, overwrite, truncate and DROP/DELETE",
+  "guard": true,
+  "mode": "enforce",
+  "calls": 18,
+  "blocked": 0,
+  "flagged": 0,
+  "lastDenied": "destructive",
+  "startedMs": 1796570210722,
+  "updatedMs": 1796570503515,
+  "totals": {
+    "calls": 146,
+    "blocked": 1,
+    "flagged": 0,
+    "since": 1796566644430
+  },
+  "lastRefusal": {
+    "atMs": 1796568541519,
+    "tool": "Bash",
+    "outcome": "blocked",
+    "reason": "aqe-mod refused this: a `python` script deletes, moves or overwrites AQE learning data."
+  }
+}
